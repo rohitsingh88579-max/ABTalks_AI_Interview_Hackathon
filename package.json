@@ -1,0 +1,21 @@
+{
+  "name": "ai-interview-agent",
+  "version": "1.0.0",
+  "description": "AI Interview Agent — adaptive multi-turn technical interviews for the 31-day AI Cohort. Zero-dependency TypeScript, runs directly on Node 23.6+ (native type stripping).",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6.0"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts"
+  },
+  "keywords": [
+    "interview",
+    "agent",
+    "rag",
+    "hackathon",
+    "typescript"
+  ],
+  "license": "MIT"
+}

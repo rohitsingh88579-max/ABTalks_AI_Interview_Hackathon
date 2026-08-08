@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview Agent · AI Cohort</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🎙️</div>
+        <div>
+          <h1>AI Interview Agent</h1>
+          <p class="brand-sub">AI Cohort · 31 days</p>
+        </div>
+      </div>
+
+      <div class="panel-title">Candidates</div>
+      <div class="search-wrap">
+        <input id="search" type="text" placeholder="Search by name or role…" autocomplete="off" />
+      </div>
+      <div id="candidate-list" class="candidate-list" aria-live="polite"></div>
+
+      <button id="my-profile-card" class="profile-card">
+        <span class="mini-avatar male">🧑</span>
+        <span>
+          <b>My profile</b>
+          <small>Set your own progress →</small>
+        </span>
+      </button>
+
+      <div class="panel-title">About</div>
+      <div class="about">
+        <p>Adaptive multi-turn technical interviews driven by each candidate's learning journey.</p>
+        <ul>
+          <li><b>8+ questions</b> across <b>4+ days</b></li>
+          <li>Adaptive follow-ups</li>
+          <li>Structured feedback</li>
+          <li>Voice interviewers (ElevenLabs + avatars)</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="session-info">
+          <span class="dot"></span>
+          <span id="session-label">Pick a candidate to begin</span>
+        </div>
+        <div class="topbar-right">
+          <span id="llm-badge" class="badge" title="Optional LLM layer">LLM: —</span>
+          <span id="voice-badge" class="badge" title="Text-to-speech backend">Voice: —</span>
+          <select id="theme-select" class="theme-select" title="App theme" aria-label="Theme">
+            <option value="dark">🌙 Dark</option>
+            <option value="light">☀️ Light</option>
+            <option value="contrast">🔲 High contrast</option>
+          </select>
+          <button id="proctor-chip" class="proctor-chip" title="Interview integrity monitor — click to open the report" aria-pressed="false">🛡 <span id="proctor-label">Integrity: —</span></button>
+          <button id="reset-btn" class="ghost-btn" disabled>New session</button>
+        </div>
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab active" data-tab="interview" role="tab" aria-selected="true">🎙️ Interview</button>
+        <button class="tab" data-tab="courses" role="tab" aria-selected="false">📚 Courses</button>
+        <button class="tab" data-tab="profile" role="tab" aria-selected="false">🧑 My Profile</button>
+        <button class="tab" data-tab="companies" role="tab" aria-selected="false">🏢 Companies</button>
+        <button class="tab" data-tab="gd" role="tab" aria-selected="false">🎤 Group Discussion</button>
+        <button class="tab" data-tab="rounds" role="tab" aria-selected="false">🇮🇳 Indian Rounds</button>
+      </nav>
+
+      <!-- ============ Tab: Interview ============ -->
+      <section class="tab-panel active" id="panel-interview" role="tabpanel">
+        <div class="stage" aria-label="Interviewer">
+          <div class="avatar-wrap" id="avatar-wrap">
+            <div class="avatar-ring" id="avatar-ring"></div>
+
+            <!-- Ava (female) -->
+            <svg class="avatar avatar-female show" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <radialGradient id="bgF" cx="50%" cy="35%" r="80%">
+                  <stop offset="0%" stop-color="#4a3a8f"/>
+                  <stop offset="100%" stop-color="#141a33"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="98" fill="url(#bgF)"/>
+              <path d="M36 206 C36 166 66 148 100 148 C134 148 164 166 164 206 Z" fill="#232b52"/>
+              <path d="M92 148 L100 170 L108 148 Z" fill="#dfe4ff"/>
+              <path d="M88 150 L96 172 L100 148 Z" fill="#2c3562"/>
+              <path d="M112 150 L104 172 L100 148 Z" fill="#2c3562"/>
+              <rect x="86" y="124" width="28" height="26" rx="9" fill="#f2c9a0"/>
+              <path d="M62 96 C58 128 66 148 76 150 C74 136 70 112 66 98 Z" fill="#3d2b52"/>
+              <path d="M138 96 C142 128 134 148 124 150 C126 136 130 112 134 98 Z" fill="#3d2b52"/>
+              <circle cx="100" cy="92" r="40" fill="#f2c9a0"/>
+              <circle cx="60" cy="94" r="7" fill="#f2c9a0"/>
+              <circle cx="140" cy="94" r="7" fill="#f2c9a0"/>
+              <circle cx="57" cy="102" r="2.6" fill="#fbbf24"/>
+              <circle cx="143" cy="102" r="2.6" fill="#fbbf24"/>
+              <path d="M58 88 C56 50 80 34 100 34 C120 34 144 50 142 88 C140 62 124 50 100 50 C76 50 60 62 58 88 Z" fill="#3d2b52"/>
+              <ellipse cx="78" cy="104" rx="4.5" ry="2.8" fill="#f0a8b0" opacity="0.5"/>
+              <ellipse cx="122" cy="104" rx="4.5" ry="2.8" fill="#f0a8b0" opacity="0.5"/>
+              <path d="M77 81 Q85 76 94 79" stroke="#5a3f6b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M106 79 Q115 76 123 81" stroke="#5a3f6b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="86" cy="92" rx="6.5" ry="7.5" fill="#ffffff"/>
+              <circle cx="87" cy="92.5" r="3.6" fill="#7c6cff"/>
+              <circle cx="87.5" cy="93.2" r="1.6" fill="#171b38"/>
+              <ellipse cx="114" cy="92" rx="6.5" ry="7.5" fill="#ffffff"/>
+              <circle cx="115" cy="92.5" r="3.6" fill="#7c6cff"/>
+              <circle cx="115.5" cy="93.2" r="1.6" fill="#171b38"/>
+              <path d="M100 98 q3.5 5.5 0 10" stroke="#d9a67a" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M94 115 Q100 120 106 115" stroke="#9c3d52" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+              <ellipse class="mouth" cx="100" cy="117" rx="8" ry="3.4" fill="#c05b6e"/>
+              <rect class="eyelid" x="78.5" y="83.5" width="15" height="18" rx="7.5" fill="#f2c9a0"/>
+              <rect class="eyelid" x="106.5" y="83.5" width="15" height="18" rx="7.5" fill="#f2c9a0"/>
+            </svg>
+
+            <!-- Alex (male) -->
+            <svg class="avatar avatar-male" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <radialGradient id="bgM" cx="50%" cy="35%" r="80%">
+                  <stop offset="0%" stop-color="#25406e"/>
+                  <stop offset="100%" stop-color="#11162e"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="98" fill="url(#bgM)"/>
+              <path d="M36 206 C36 166 66 148 100 148 C134 148 164 166 164 206 Z" fill="#1c2444"/>
+              <path d="M92 148 L100 170 L108 148 Z" fill="#e8ecff"/>
+              <path d="M96.5 150 L100 172 L103.5 150 Z" fill="#7c6cff"/>
+              <path d="M88 150 L96 172 L100 148 Z" fill="#232b52"/>
+              <path d="M112 150 L104 172 L100 148 Z" fill="#232b52"/>
+              <rect x="86" y="124" width="28" height="26" rx="9" fill="#eab98a"/>
+              <circle cx="100" cy="90" r="40" fill="#eab98a"/>
+              <circle cx="60" cy="92" r="7" fill="#eab98a"/>
+              <circle cx="140" cy="92" r="7" fill="#eab98a"/>
+              <path d="M58 88 C58 76 64 66 70 62 C66 72 64 82 62 92 Z" fill="#262033"/>
+              <path d="M142 88 C142 76 136 66 130 62 C134 72 136 82 138 92 Z" fill="#262033"/>
+              <path d="M58 88 C56 50 80 32 100 32 C120 32 144 50 142 88 C140 62 124 50 100 50 C76 50 60 62 58 88 Z" fill="#262033"/>
+              <path d="M77 78 Q85 74 94 77" stroke="#1f1a2e" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M106 77 Q115 74 123 78" stroke="#1f1a2e" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <ellipse cx="86" cy="90" rx="6" ry="7" fill="#ffffff"/>
+              <circle cx="87" cy="90.5" r="3.5" fill="#3b82f6"/>
+              <circle cx="87.5" cy="91.2" r="1.5" fill="#171b38"/>
+              <ellipse cx="114" cy="90" rx="6" ry="7" fill="#ffffff"/>
+              <circle cx="115" cy="90.5" r="3.5" fill="#3b82f6"/>
+              <circle cx="115.5" cy="91.2" r="1.5" fill="#171b38"/>
+              <rect x="78" y="81" width="16" height="13" rx="4" fill="none" stroke="#aab6e8" stroke-width="1.8"/>
+              <line x1="94" y1="87" x2="106" y2="87" stroke="#aab6e8" stroke-width="1.8"/>
+              <rect x="106" y="81" width="16" height="13" rx="4" fill="none" stroke="#aab6e8" stroke-width="1.8"/>
+              <path d="M100 96 q3.5 5.5 0 10" stroke="#c98e5f" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M94 112 Q100 116 106 112" stroke="#6e3a20" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+              <ellipse class="mouth" cx="100" cy="114" rx="7.5" ry="3" fill="#8a4a2a"/>
+              <rect class="eyelid" x="78.5" y="81.5" width="15" height="18" rx="7.5" fill="#eab98a"/>
+              <rect class="eyelid" x="106.5" y="81.5" width="15" height="18" rx="7.5" fill="#eab98a"/>
+            </svg>
+
+            <div class="eq-bars" id="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="stage-info">
+            <div class="stage-name" id="stage-name">Ava</div>
+            <div class="stage-status" id="stage-status">Pick a candidate to begin</div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="pick-group" role="radiogroup" aria-label="Interviewer avatar">
+              <button class="pick active" data-avatar="female" id="pick-female" role="radio" aria-checked="true" title="Ava — female interviewer">
+                <span class="mini-avatar female">👩</span>Ava
+              </button>
+              <button class="pick" data-avatar="male" id="pick-male" role="radio" aria-checked="false" title="Alex — male interviewer">
+                <span class="mini-avatar male">👨</span>Alex
+              </button>
+            </div>
+            <select id="voice-select" class="voice-select" title="Interviewer voice" aria-label="Interviewer voice"></select>
+            <button id="voice-toggle" class="icon-btn on" title="Toggle interviewer voice" aria-pressed="true">🔊</button>
+            <button id="call-btn" class="icon-btn call-btn" title="Start a live video call with the interviewer" aria-label="Video call" disabled>📹</button>
+          </div>
+        </div>
+
+        <div id="chat" class="chat" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">💬</div>
+            <h2>Ready when you are.</h2>
+            <p>Select a candidate from the cohort roster, or build your own profile in the 🧑 tab, then start the interview. The agent adapts each question to what you actually completed. Pick an interviewer avatar, and turn the 🔊 on to hear your interviewer speak.</p>
+          </div>
+        </div>
+
+        <footer class="composer">
+          <textarea id="input" rows="1" placeholder="Type your answer… (Enter to send, Shift+Enter for newline)" disabled></textarea>
+          <button id="mic-btn" class="icon-btn mic-btn" title="Speak your answer — voice input" aria-label="Voice input" aria-pressed="false"><span class="mic-icon">🎤</span><span class="mic-label">Speak</span></button>
+          <button id="send-btn" class="send-btn" disabled aria-label="Send">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </footer>
+      </section>
+
+      <!-- ============ Tab: Courses ============ -->
+      <section class="tab-panel" id="panel-courses" role="tabpanel" aria-label="Curriculum">
+        <div class="courses">
+          <div class="courses-head">
+            <h2>📚 AI Cohort curriculum</h2>
+            <p id="curriculum-sub">Loading curriculum…</p>
+            <input id="course-search" type="text" placeholder="Search topics, tools, objectives…" autocomplete="off" />
+          </div>
+          <div id="course-modules" class="course-modules"></div>
+        </div>
+      </section>
+
+      <!-- ============ Tab: Companies ============ -->
+      <section class="tab-panel" id="panel-companies" role="tabpanel" aria-label="Company interviews">
+        <div class="companies">
+          <div class="companies-scroll">
+            <div class="profile-head">
+              <h2>🏢 Company-wise interviews</h2>
+              <p>Practice an interview in the style of a specific company — their behavioral questions, their culture, then the technical material from your profile.</p>
+            </div>
+
+            <div class="company-grid" id="company-grid"></div>
+
+            <div class="card">
+              <h3>Interview setup</h3>
+              <div class="form-grid">
+                <label>Interviewing as
+                  <select id="c-candidate"></select>
+                </label>
+                <label>Role you're applying for
+                  <input id="c-role" type="text" placeholder="e.g. AI Engineer" value="AI Engineer" autocomplete="off" />
+                </label>
+                <label>Number of questions
+                  <select id="c-count">
+                    <option value="8">8 (standard)</option>
+                    <option value="10">10</option>
+                    <option value="12">12</option>
+                    <option value="15">15</option>
+                    <option value="20">20 (max)</option>
+                  </select>
+                </label>
+                <label>Difficulty
+                  <div class="diff-group" id="c-diff" role="radiogroup" aria-label="Difficulty">
+                    <button class="diff-pill" data-diff="easy" role="radio" aria-checked="false">Easy</button>
+                    <button class="diff-pill active" data-diff="balanced" role="radio" aria-checked="true">Balanced</button>
+                    <button class="diff-pill" data-diff="hard" role="radio" aria-checked="false">Hard</button>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="start-row">
+              <button id="c-start" class="start-btn">▶ Start company interview</button>
+              <span class="hint" id="c-hint">Pick a company above, choose who you're practicing as, then start.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Tab: Group Discussion ============ -->
+      <section class="tab-panel" id="panel-gd" role="tabpanel" aria-label="Group discussion">
+        <div class="gd">
+          <div class="gd-scroll">
+            <div class="profile-head">
+              <h2>🎤 Group discussion with 4 AI panelists</h2>
+              <p>One topic, four very different discussants (moderator, tech lead, devil's advocate, product lead). Speak up, build on their points, and handle the pushback — you'll get a structured GD report at the end.</p>
+            </div>
+
+            <div class="card">
+              <h3>Your panel</h3>
+              <div class="panelist-strip" id="panelist-strip"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Pick a topic</h3>
+                <button class="ghost-btn" id="gd-random">🎲 Random topic</button>
+              </div>
+              <div class="gd-topics" id="gd-topics"></div>
+              <p class="hint" id="gd-hint">Choose a topic, then start — the moderator opens the discussion and the candidate jumps in whenever it's your turn.</p>
+            </div>
+
+            <div class="start-row">
+              <button id="gd-start" class="start-btn">▶ Start group discussion</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Tab: Indian Rounds ============ -->
+      <section class="tab-panel" id="panel-rounds" role="tabpanel" aria-label="Indian non-technical rounds">
+        <div class="rounds">
+          <div class="rounds-scroll">
+            <div class="profile-head">
+              <h2>🇮🇳 Indian non-technical interview rounds</h2>
+              <p>Practice the rounds that decide most non-technical offers in India — HR, aptitude, attitude, case study, and communication. Aptitude answers are checked and explained; the rest are scored like a real panel.</p>
+            </div>
+
+            <div class="round-grid" id="round-grid"></div>
+
+            <div class="card">
+              <h3>Round setup</h3>
+              <div class="form-grid">
+                <label>Interviewing as
+                  <select id="r-candidate"></select>
+                </label>
+                <label>Number of questions
+                  <select id="r-count">
+                    <option value="5">5</option>
+                    <option value="8" selected>8 (standard)</option>
+                    <option value="10">10</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="start-row">
+              <button id="r-start" class="start-btn">▶ Start round interview</button>
+              <span class="hint" id="r-hint">Pick a round above, then start.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Tab: My Profile ============ -->
+      <section class="tab-panel" id="panel-profile" role="tabpanel" aria-label="My profile">
+        <div class="profile">
+          <div class="profile-scroll">
+            <div class="profile-head">
+              <h2>🧑 Your interview profile</h2>
+              <p>Tell the interviewer about yourself and mark what you've actually completed — the interview adapts to it.</p>
+            </div>
+
+            <div class="card">
+              <h3>About you</h3>
+              <div class="form-grid">
+                <label>Full name<input id="p-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="off" /></label>
+                <label>Job role<input id="p-role" type="text" placeholder="e.g. Software Engineer" autocomplete="off" /></label>
+                <label>Years of experience<input id="p-exp" type="number" min="0" max="40" value="2" /></label>
+                <label>Education<input id="p-edu" type="text" placeholder="e.g. BS Computer Science" autocomplete="off" /></label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Course progress</h3>
+                <div class="quick-actions">
+                  <button class="ghost-btn" id="qa-pass" title="Mark every day as passed on the first try">All passed · 1 try</button>
+                  <button class="ghost-btn" id="qa-skip" title="Mark every day as skipped">All skipped</button>
+                  <button class="ghost-btn" id="qa-clear" title="Reset every day to Not taken">Clear</button>
+                </div>
+              </div>
+              <p class="hint">For each day, mark whether you passed (and on how many tries), failed, or skipped it.</p>
+              <div id="progress-grid" class="progress-grid"></div>
+            </div>
+
+            <div class="card">
+              <h3>Interview settings</h3>
+              <div class="settings-row">
+                <div class="setting">
+                  <label for="p-count">Number of questions</label>
+                  <select id="p-count">
+                    <option value="8">8 (standard)</option>
+                    <option value="10">10</option>
+                    <option value="12">12</option>
+                    <option value="15">15</option>
+                    <option value="20">20 (max)</option>
+                  </select>
+                </div>
+                <div class="setting">
+                  <label>Difficulty</label>
+                  <div class="diff-group" id="p-diff" role="radiogroup" aria-label="Difficulty">
+                    <button class="diff-pill" data-diff="easy" role="radio" aria-checked="false" title="Mostly basic questions">Easy</button>
+                    <button class="diff-pill active" data-diff="balanced" role="radio" aria-checked="true" title="Adapted to your profile">Balanced</button>
+                    <button class="diff-pill" data-diff="hard" role="radio" aria-checked="false" title="Mostly advanced questions">Hard</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="start-row">
+              <button id="p-start" class="start-btn">▶ Start my interview</button>
+              <span class="hint" id="p-hint">Tip: mark at least 4–5 days as passed for a richer interview.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ Proctor panel (integrity monitor) ============ -->
+  <div id="proctor-panel" class="proctor-panel" hidden>
+    <div class="proctor-panel-head">
+      <b>🛡 Integrity monitor</b>
+      <span id="proctor-verdict" class="proctor-verdict">—</span>
+      <button id="proctor-panel-close" class="ghost-btn">Close</button>
+    </div>
+    <div class="proctor-stats">
+      <div><b id="proctor-count">0</b><span>flags</span></div>
+      <div><b id="proctor-focus">0</b><span>tab/window</span></div>
+      <div><b id="proctor-paste">0</b><span>pastes</span></div>
+      <div><b id="proctor-copy">0</b><span>copies</span></div>
+      <div><b id="proctor-fast">0</b><span>fast ans.</span></div>
+    </div>
+    <div id="proctor-log" class="proctor-log"><div class="proctor-log-empty">No flags yet — the monitor watches for tab switches, pastes, copies, and suspiciously fast answers.</div></div>
+  </div>
+
+  <!-- ============ Kick-out overlay ============ -->
+  <div id="kick-overlay" class="kick-overlay" hidden>
+    <div class="kick-box">
+      <div class="kick-icon">🚨</div>
+      <h2 id="kick-title">You have been removed from the interview</h2>
+      <p id="kick-msg"></p>
+      <div class="kick-reasons" id="kick-reasons"></div>
+      <button id="kick-new" class="start-btn">↻ Start a new session</button>
+    </div>
+  </div>
+
+  <!-- ============ Proctor alert (modal) ============ -->
+  <div id="proctor-alert" class="proctor-alert" hidden>
+    <div class="proctor-alert-box">
+      <div class="proctor-alert-icon">🚨</div>
+      <div class="proctor-alert-text">
+        <b id="proctor-alert-title">Integrity flag</b>
+        <p id="proctor-alert-msg"></p>
+      </div>
+      <button id="proctor-alert-ok" class="ghost-btn">OK</button>
+    </div>
+  </div>
+
+  <!-- ============ Video call overlay ============ -->
+  <div id="call-overlay" class="call-overlay" hidden>
+    <div id="call-window" class="call-window ringing">
+      <div class="call-head">
+        <div class="call-status" id="call-status">Ringing…</div>
+        <div class="call-timer" id="call-timer">00:00</div>
+      </div>
+      <div class="call-stage">
+        <div class="call-remote">
+          <div class="call-avatar" id="call-avatar"><div class="avatar-ring"></div></div>
+          <div class="call-remote-name" id="call-remote-name">Ava</div>
+        </div>
+        <div class="call-self" id="call-self" hidden>
+          <video id="call-video" autoplay muted playsinline></video>
+          <div class="call-self-off" id="call-self-off" hidden>📷 off</div>
+          <div class="call-self-live"><span class="live-dot"></span><span id="call-self-mic">🎙 on</span></div>
+          <div class="call-self-name">You</div>
+        </div>
+      </div>
+      <div class="call-meter-wrap"><div class="call-meter-label">Mic level</div><div class="call-meter" id="call-meter"><div class="call-meter-bar" id="call-meter-bar"></div></div></div>
+      <div class="call-controls">
+        <button id="call-mute" class="call-control-btn" title="Mute microphone" aria-pressed="false">🎙</button>
+        <button id="call-cam" class="call-control-btn" title="Toggle camera" aria-pressed="false">📷</button>
+        <button id="call-end" class="call-control-btn end" title="End call">📵</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+{
+  "companies": [
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "emoji": "🛒",
+      "accent": "#ff9900",
+      "tagline": "Leadership Principles · STAR behavioral",
+      "focus": ["Leadership Principles", "STAR answers", "Ownership", "Customer obsession"],
+      "intro": "At Amazon, interviews are built on our Leadership Principles. We'll mix behavioral questions with the technical material from your cohort — and we care about the story as much as the stack.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you took ownership of a project that wasn't going well. What did you do, and what was the outcome?",
+          "concepts": ["ownership", "project", "action", "outcome", "result", "team", "impact", "initiative", "fixed", "shipped"]
+        },
+        {
+          "prompt": "Describe a situation where you had to make a decision with limited information. How did you decide, and what happened?",
+          "concepts": ["decision", "information", "data", "action", "result", "risk", "outcome", "tradeoff", "chose", "measured"]
+        }
+      ],
+      "closing": "Last one: which Amazon Leadership Principle resonates most with how you actually work — and give me a concrete example of it?"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "emoji": "🔎",
+      "accent": "#4285f4",
+      "tagline": "Problem solving · Googleyness",
+      "focus": ["Structured problem solving", "Ambiguity", "Googleyness", "Scale"],
+      "intro": "Google interviews probe how you think — we care about structured problem solving as much as the final answer. Expect behavioral questions plus technical depth from your cohort.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you solved a really ambiguous problem. How did you structure your approach?",
+          "concepts": ["ambiguous", "problem", "approach", "structure", "data", "step", "hypothesis", "tested", "result", "framework"]
+        },
+        {
+          "prompt": "Describe a time you disagreed with a colleague or manager. How did you resolve it?",
+          "concepts": ["disagree", "colleague", "manager", "listen", "data", "resolved", "outcome", "feedback", "discussion"]
+        }
+      ],
+      "closing": "Final question: why Google, and what kind of problem do you most want to work on here?"
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "emoji": "∞",
+      "accent": "#0866ff",
+      "tagline": "Move fast · Product sense",
+      "focus": ["Speed", "Product instinct", "Ship", "Impact at scale"],
+      "intro": "Meta moves fast and builds for billions. Our interviews blend product instinct with technical depth — and we like people who ship.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you shipped something quickly under a tight deadline. What did you cut, and what did you keep?",
+          "concepts": ["shipped", "deadline", "cut", "priority", "fast", "scope", "team", "launched", "measured"]
+        },
+        {
+          "prompt": "Describe a time you used data to change your mind about something you were building.",
+          "concepts": ["data", "changed", "mind", "metric", "test", "decided", "result", "learned", "iteration"]
+        }
+      ],
+      "closing": "Last question: what would you build with our platform, and why?"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "emoji": "🪟",
+      "accent": "#00a4ef",
+      "tagline": "Growth mindset · One Microsoft",
+      "focus": ["Growth mindset", "Collaboration", "Customer empathy", "Learning"],
+      "intro": "Microsoft interviews value a growth mindset — we want to see how you learn, collaborate, and put customers first, on top of your technical foundation.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you learned something new quickly to get a project done. What did you do?",
+          "concepts": ["learn", "quickly", "project", "new", "skill", "researched", "applied", "result", "shipped"]
+        },
+        {
+          "prompt": "Describe a time you received tough feedback. How did you respond and grow from it?",
+          "concepts": ["feedback", "responded", "changed", "improved", "growth", "acted", "outcome", "implemented"]
+        }
+      ],
+      "closing": "Why Microsoft, and how would you bring your cohort experience to our AI work?"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "emoji": "🍎",
+      "accent": "#9aa0a6",
+      "tagline": "Craft · Attention to detail",
+      "focus": ["Craftsmanship", "Detail", "Simplicity", "Excellence"],
+      "intro": "Apple interviews value craftsmanship and attention to detail. We'll mix behavioral questions with the technical depth you built in the cohort.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you obsessed over the details of something you built. What did you refine?",
+          "concepts": ["details", "refine", "polish", "quality", "iteration", "built", "improved", "tested", "craft"]
+        },
+        {
+          "prompt": "Describe a project where the simplest solution turned out to be the best. What happened?",
+          "concepts": ["simple", "solution", "complexity", "removed", "better", "result", "design", "shipped"]
+        }
+      ],
+      "closing": "What does excellence look like to you, and how would you apply it here?"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "emoji": "🎬",
+      "accent": "#e50914",
+      "tagline": "Freedom & Responsibility · Candor",
+      "focus": ["High performance", "Candor", "Judgment", "Ownership"],
+      "intro": "Netflix is a high-performing, high-freedom culture. Interviews value candor, judgment, and ownership — plus your technical depth.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you gave someone honest, direct feedback. How did you handle it?",
+          "concepts": ["feedback", "honest", "direct", "candor", "conversation", "result", "relationship", "delivered"]
+        },
+        {
+          "prompt": "Describe a time you took a big risk with real responsibility attached. What happened?",
+          "concepts": ["risk", "responsibility", "owned", "decision", "outcome", "learned", "result", "took"]
+        }
+      ],
+      "closing": "We operate on freedom and responsibility — how would you design your own role here?"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "emoji": "🧠",
+      "accent": "#10a37f",
+      "tagline": "Frontier research · Safety",
+      "focus": ["Deep technical", "Safety", "Judgment", "AGI impact"],
+      "intro": "OpenAI interviews blend frontier technical depth with judgment about safety and impact. Expect hard questions about how AI systems actually behave.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you pushed a model or system to its limits and learned something important. What happened?",
+          "concepts": ["model", "limit", "failure", "learned", "tested", "evaluated", "result", "improved", "safety", "benchmark"]
+        },
+        {
+          "prompt": "Describe a time you thought carefully about the risks of something you were building. What did you decide?",
+          "concepts": ["risk", "safety", "evaluate", "decided", "guardrail", "tradeoff", "outcome", "considered"]
+        }
+      ],
+      "closing": "If you could make one AI capability genuinely safe tomorrow, which would you pick and why?"
+    },
+    {
+      "id": "uber",
+      "name": "Uber",
+      "emoji": "🚗",
+      "accent": "#06c167",
+      "tagline": "Customer obsession · Reliability",
+      "focus": ["City-scale systems", "Reliability", "Speed", "Ownership"],
+      "intro": "Uber builds for real cities at real scale. Interviews value customer obsession, reliability thinking, and moving fast without breaking things.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time a system you built failed in production. How did you handle it?",
+          "concepts": ["failed", "production", "incident", "debugging", "fixed", "root cause", "monitored", "learned", "restored"]
+        },
+        {
+          "prompt": "Describe a time you had to balance speed and reliability. What did you choose, and why?",
+          "concepts": ["speed", "reliability", "tradeoff", "chose", "decision", "tested", "outcome", "balanced"]
+        }
+      ],
+      "closing": "Why Uber — and what would you build to make rides better for a specific city?"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "emoji": "💼",
+      "accent": "#0a66c2",
+      "tagline": "Members first · Data driven",
+      "focus": ["Member empathy", "Data decisions", "Trust", "Product"],
+      "intro": "LinkedIn interviews value member empathy and data-driven decisions on top of solid engineering fundamentals.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you used data to understand a user or customer problem deeply. What did you find?",
+          "concepts": ["data", "user", "customer", "analyzed", "insight", "action", "result", "measured", "interview"]
+        },
+        {
+          "prompt": "Describe a time you built trust with a team or customer. How did you earn it?",
+          "concepts": ["trust", "team", "customer", "reliable", "communication", "delivered", "result", "relationship"]
+        }
+      ],
+      "closing": "How would you help a member find their next opportunity using AI?"
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "emoji": "🏛️",
+      "accent": "#0f62fe",
+      "tagline": "Enterprise AI · Guardrails",
+      "focus": ["Enterprise rigor", "Trustworthy AI", "Guardrails", "Production"],
+      "intro": "IBM interviews value enterprise rigor — trustworthy AI, guardrails, and systems that work in production for real businesses.",
+      "behavioral": [
+        {
+          "prompt": "Tell me about a time you had to make a system compliant with strict requirements. How did you approach it?",
+          "concepts": ["compliance", "requirement", "security", "audit", "document", "guardrail", "implemented", "test", "result"]
+        },
+        {
+          "prompt": "Describe a time you had to explain a technical decision to a non-technical stakeholder.",
+          "concepts": ["explain", "stakeholder", "non-technical", "simple", "communicated", "decision", "outcome", "aligned"]
+        }
+      ],
+      "closing": "IBM trusts AI. How would you earn a customer's trust in a model you built?"
+    }
+  ]
+}

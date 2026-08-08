@@ -1,0 +1,18 @@
+# Runtime logs
+server.log
+*.log
+
+# Secrets — never commit API keys
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
